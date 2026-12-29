@@ -3,7 +3,7 @@
 A personal agent that opens your file on another computer before you send it, shows you what changed, and repairs it.
 
 - **Site:** https://other-side.mobin-api.workers.dev
-- **Video:** not recorded yet
+- **Video:** [40 seconds, on X](https://x.com/metaversemavin/status/2137904932560756758)
 - **For:** Fly.io Hack-mas 2026, Grand Prize and Box
 
 ![The result page](docs/images/result.png)
@@ -15,7 +15,8 @@ A personal agent that opens your file on another computer before you send it, sh
 | The same file changes on another computer | Press "Try a sample". One page becomes two. |
 | The repair is real | Press "Safe copy". It is the repaired file, opened again on the other computer. |
 | The repair is the reason it matches | `test_safe_copy_is_the_reason_it_matches` takes the fonts back out and the second page returns. |
-| It does not raise false alarms | Upload `samples/sample-cv-arial.docx`. The answer is "looks the same". |
+| It does not raise false alarms | Upload [`samples/sample-cv-arial.docx`](samples/sample-cv-arial.docx). The answer is "looks the same". |
+| It is the Sprite answering | [Status, straight from the Sprite](https://mcp-other-side-carlb.sprites.app/api/status), with the count of files it has checked from Box. |
 
 ## For judges
 
@@ -64,7 +65,7 @@ Box: Ready  <── connector <──────┘
 | Two computer check, repair, retest | Works, tested with real files |
 | Web page | Works, tested in a browser at desktop and phone sizes |
 | Box agent | Works on a real Box account, on a 30 minute schedule |
-| Site on Cloudflare | Live. Passes every file to the Sprite at `ENGINE_URL` |
+| Site on Cloudflare | Live. Passes every file to the Sprite. If the Sprite stops answering, only the sample CV works, from a saved result of a real check |
 | Running on a Sprite | Live on Sprites 2. Sleeps when idle, wakes on a visit |
 | Slides repair | PDF copy only. Fonts are not put inside slides |
 | Microsoft Word itself | Not used. Files are opened with LibreOffice, so details can differ |
@@ -89,7 +90,19 @@ On a Sprite: `./scripts/setup_sprite.sh`
 
 `python3 -m unittest discover -s tests`
 
-19 tests: the page count change, the repair and its reverse, false alarms, unknown fonts, zip bombs, unsafe XML, upload limits, deletion, and a full Box round including name clashes and unchanged originals.
+20 tests: the page count change, the repair and its reverse, false alarms, unknown fonts, zip bombs, unsafe XML, upload limits, one limit per visitor and one for everybody, deletion, and a full Box round including name clashes and unchanged originals.
+
+## Layout
+
+```
+api/         the check, the server, the Box agent
+web/         the page (React)
+cloudflare/  the public site in front of the Sprite
+samples/     three files about an invented person
+scripts/     fonts, samples, Sprite setup
+tests/       20 tests
+docs/        architecture, submission, video script
+```
 
 ## Credits
 

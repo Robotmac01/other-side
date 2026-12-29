@@ -50,14 +50,15 @@ async function sheet(side, n, print) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), path = url.pathname;
-    if (path.startsWith("/api/") && env.ENGINE_URL) {
+    if (path.startsWith("/api/") && env.ENGINE_URL && !path.startsWith(`/api/check/${JOB}`)) {
       const pass = new Request(env.ENGINE_URL + path + url.search, request);
       pass.headers.set("X-Visitor", request.headers.get("CF-Connecting-IP") || "unknown");
       try {
-        return await fetch(pass);
-      } catch {
-        return json({ error: "The other computer is not answering. Try again in a minute." }, 502);
-      }
+        const got = await fetch(pass), kind = got.headers.get("Content-Type") || "";
+        if (kind.includes("json") || (got.status < 400 && !kind.includes("html"))) return got;
+      } catch {}
+      // The Sprite is not answering. The sample still works, from a saved result of a real check.
+      if (path !== "/api/sample/cv" && path !== "/api/status") return json({ error: "The other computer is not answering. Try the sample CV." }, 503);
     }
     if (path === "/api/status") return json({ ok: true, engine: false, box: { connected: false } });
     if (path === "/api/sample/cv" && request.method === "POST") return json({ id: JOB }, 202);
