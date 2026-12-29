@@ -2,7 +2,7 @@
 
 A personal agent that opens your file on another computer before you send it, shows you what changed, and repairs it.
 
-- **Live:** not deployed yet
+- **Site:** https://other-side.mobin-api.workers.dev (landing page and sample; file checks open when the Sprite is online)
 - **Video:** not recorded yet
 - **For:** Fly.io Hack-mas 2026, Grand Prize and Box
 
@@ -64,6 +64,7 @@ Box: Ready  <── connector <──────┘
 | Two computer check, repair, retest | Works, tested with real files |
 | Web page | Works, tested in a browser at desktop and phone sizes |
 | Box agent | Tested against a stand-in for the gateway. Not yet run with a real Box account |
+| Site on Cloudflare | Live. Shows a saved result of a real check on the sample, and passes files to the Sprite once `ENGINE_URL` is set |
 | Running on a Sprite | Setup script written. Not yet run on a Sprite |
 | Slides repair | PDF copy only. Fonts are not put inside slides |
 | Microsoft Word itself | Not used. Files are opened with LibreOffice, so details can differ |

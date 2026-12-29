@@ -28,6 +28,7 @@ export default function App() {
       go((await request()).id);
     } catch (e) {
       setError(e.message);
+      scrollTo(0, 0);
     } finally {
       busy.current = false;
       setSending(false);
