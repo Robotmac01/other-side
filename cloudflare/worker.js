@@ -50,7 +50,15 @@ async function sheet(side, n, print) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url), path = url.pathname;
-    if (path.startsWith("/api/") && env.ENGINE_URL) return fetch(new Request(env.ENGINE_URL + path + url.search, request));
+    if (path.startsWith("/api/") && env.ENGINE_URL) {
+      const pass = new Request(env.ENGINE_URL + path + url.search, request);
+      pass.headers.set("X-Visitor", request.headers.get("CF-Connecting-IP") || "unknown");
+      try {
+        return await fetch(pass);
+      } catch {
+        return json({ error: "The other computer is not answering. Try again in a minute." }, 502);
+      }
+    }
     if (path === "/api/status") return json({ ok: true, engine: false, box: { connected: false } });
     if (path === "/api/sample/cv" && request.method === "POST") return json({ id: JOB }, 202);
     if (path === `/api/check/${JOB}`) return json({ state: "done", name: report.name, report });

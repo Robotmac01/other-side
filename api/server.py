@@ -6,6 +6,9 @@ import queue
 import re
 import secrets
 import shutil
+import signal
+import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -23,6 +26,7 @@ WEB = ROOT / "web" / "dist"
 SAMPLES = {"cv": "sample-cv.docx", "arial": "sample-cv-arial.docx", "slides": "sample-slides.pptx"}
 KEEP = int(os.environ.get("OTHER_SIDE_KEEP_MINUTES", "30")) * 60
 PER_HOUR = int(os.environ.get("OTHER_SIDE_PER_HOUR", "40"))
+ALL_PER_HOUR = int(os.environ.get("OTHER_SIDE_ALL_PER_HOUR", "300"))
 STORE = Path(tempfile.mkdtemp(prefix="other-side-"))
 
 jobs, recent, guard = {}, {}, threading.Lock()
@@ -45,6 +49,12 @@ def worker():
             entry.update(state="failed", error="Something in this file stopped the check.")
         finally:
             entry["source"].unlink(missing_ok=True)
+
+
+def stay_awake():
+    """A sleeping Sprite cannot delete anything, so stay up until this upload is gone."""
+    if shutil.which("sprite-env"):
+        subprocess.Popen(["sprite-env", "keep-awake", "--for", f"{KEEP // 60 + 2}m"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def sweeper():
@@ -96,9 +106,12 @@ class Handler(BaseHTTPRequestHandler):
         self.send(200, path.read_bytes(), {".webp": "image/webp", ".woff2": "font/woff2"}.get(path.suffix, kind), extra)
 
     def allowed(self):
-        ip = self.headers.get("Fly-Client-IP") or self.client_address[0]
+        # X-Visitor comes from the Cloudflare site. It can be faked, so there is also one limit for everybody.
+        ip = (self.headers.get("X-Visitor") or self.headers.get("Fly-Client-IP") or self.client_address[0])[:64]
         now = time.time()
         with guard:
+            if sum(now - t < 3600 for seen in recent.values() for t in seen) >= ALL_PER_HOUR:
+                return False
             times = [t for t in recent.get(ip, []) if now - t < 3600]
             if len(times) >= PER_HOUR:
                 return False
@@ -132,7 +145,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(413, {"error": "Send one file, up to 10 MB."})
         if not self.allowed():
             self.close_connection = True
-            return self.send(429, {"error": "You have checked a lot of files. Try again in an hour."})
+            return self.send(429, {"error": "Too many files in the last hour. Try again later."})
         if sample:
             name = SAMPLES[sample.group(1)]
             return self.start((ROOT / "samples" / name).read_bytes(), name)
@@ -140,6 +153,7 @@ class Handler(BaseHTTPRequestHandler):
         if Path(name).suffix.lower() not in check.KINDS:
             self.rfile.read(size)
             return self.send(415, {"error": "Send a Word file (.docx), slides (.pptx) or a PDF."})
+        stay_awake()
         self.start(self.rfile.read(size), name)
 
     def do_GET(self):
@@ -181,6 +195,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    for old in STORE.parent.glob("other-side-*"):  # left by a run that was killed
+        if old != STORE:
+            shutil.rmtree(old, ignore_errors=True)
     threading.Thread(target=worker, daemon=True).start()
     threading.Thread(target=sweeper, daemon=True).start()
     port = int(os.environ.get("PORT", "8080"))

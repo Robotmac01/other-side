@@ -66,6 +66,15 @@ class Server(unittest.TestCase):
     def test_hourly_limit(self):
         server.recent["127.0.0.1"] = [time.time()] * server.PER_HOUR
         self.assertEqual(self.call("POST", "/api/sample/cv")[0], 429)
+        server.recent.clear()
+
+    def test_visitors_through_cloudflare_are_counted_apart(self):
+        server.recent["1.1.1.1"] = [time.time()] * server.PER_HOUR
+        self.assertEqual(self.call("POST", "/api/sample/cv", None, {"X-Visitor": "1.1.1.1"})[0], 429)
+        self.assertEqual(self.call("POST", "/api/sample/cv", None, {"X-Visitor": "2.2.2.2"})[0], 202)
+        server.recent["3.3.3.3"] = [time.time()] * server.ALL_PER_HOUR
+        self.assertEqual(self.call("POST", "/api/sample/cv", None, {"X-Visitor": "4.4.4.4"})[0], 429)
+        server.recent.clear()
 
 
 if __name__ == "__main__":
