@@ -9,7 +9,7 @@ Deadline: before midnight PST, Friday January 1, 2027. That is 9:00am Saturday J
 | Uses a Sprites connector | `api/box.py`, Ready folder | Done on a real Box account, December 29 |
 | Built during Hack-mas | Commit dates from December 29 | Done |
 | Post tagging @flydotio with a demo | https://x.com/metaversemavin/status/2137904932560756758 | Done |
-| Form with code, demo and description | Google form | Filled in, waiting to be sent |
+| Form with code, demo and description | Google form | Sent December 29 |
 
 ## Steps for the owner
 1. Done: Sprite `mcp-other-side` set up with `./scripts/setup_sprite.sh`, made public with `fly sprites config update mcp-other-side --url-auth public`.
@@ -19,7 +19,7 @@ Deadline: before midnight PST, Friday January 1, 2027. That is 9:00am Saturday J
 5. Done: in the Sprite, set the schedule:
    `sprite-env automation create outbox --cron '*/30 * * * *' --exec --after sleep_if_woken -- $PWD/.venv/bin/python $PWD/api/agent.py`
 6. Done: video recorded and posted.
-7. Send the form.
+7. Done: form sent December 29.
 
 Winners are announced from January 4 to 7. The Fly welcome credit expires on January 5, so the Sprite may stop that day unless a card is added. The site then shows only the sample.
 
