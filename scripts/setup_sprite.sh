@@ -12,6 +12,6 @@ python3 -m venv .venv
 (cd web && npm ci --silent && npm run build)
 .venv/bin/python -m unittest discover -s tests
 
-sprite-env services create http --cmd "$PWD/.venv/bin/python" --args "$PWD/api/server.py" --dir "$PWD" --http-port 8080
-sprite-env services restart http
+sprite-env services create web --cmd "$PWD/.venv/bin/python" --args "$PWD/api/server.py" --dir "$PWD" --http-port 8080
+sprite-env services restart web
 echo "Done. Now connect Box and set the schedule. See docs/SUBMISSION.md"
