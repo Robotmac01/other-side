@@ -51,7 +51,7 @@ You cannot see this on your own computer, because yours has the font. You need a
   - `POST upload/files/content` and `POST upload/files/{id}/content` for new versions
 
 ```
-Box: Outbox ──> connector ──> Sprite ──> your computer   (LibreOffice + 61 open font families)
+Box: Outbox ──> connector ──> Sprite ──> your computer   (LibreOffice + 63 open font families)
 Browser ─────────────────────>   │  ──> their computer  (LibreOffice + Office lookalikes only)
                                  │  ──> compare, repair, open again
 Box: Ready  <── connector <──────┘

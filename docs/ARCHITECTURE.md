@@ -5,7 +5,7 @@ One Sprite runs one Python server and one scheduled agent. Both use the same che
 ## The check (`api/check.py`)
 1. Refuse anything that is not a safe Word file, slides or PDF.
 2. Read which fonts the text really uses (`api/fonts.py`).
-3. Write two font setups. "Yours" has 61 open font families. "Theirs" has only fonts with the same letter widths as the Office ones.
+3. Write two font setups. "Yours" has 63 open font families. "Theirs" has only fonts with the same letter widths as the Office ones.
 4. Open the file once with each and save a PDF.
 5. Compare: page count, line breaks, text off the page, greys in print, text size on a phone.
 6. If a font is missing and its license allows it, put it inside a copy of the Word file.
