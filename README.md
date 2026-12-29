@@ -12,16 +12,16 @@ A personal agent that opens your file on another computer before you send it, sh
 
 | Claim | How to see it |
 |---|---|
-| The same file changes on another computer | Press "Try a sample CV". One page becomes two. |
-| The repair is real | Tick "Show the safe copy". It is the repaired file, opened again on the other computer. |
+| The same file changes on another computer | Press "Try a sample". One page becomes two. |
+| The repair is real | Press "Safe copy". It is the repaired file, opened again on the other computer. |
 | The repair is the reason it matches | `test_safe_copy_is_the_reason_it_matches` takes the fonts back out and the second page returns. |
 | It does not raise false alarms | Upload `samples/sample-cv-arial.docx`. The answer is "looks the same". |
 
 ## For judges
 
-1. Open the live link and press **Try a sample CV**.
+1. Open the live link and press **Try a sample**.
 2. Look at the two pictures.
-3. Tick **Show the safe copy**.
+3. Press **Safe copy**.
 4. Upload a Word file of your own that uses a downloaded font.
 
 ## The problem
@@ -92,7 +92,7 @@ On a Sprite: `./scripts/setup_sprite.sh`
 
 ## Credits
 
-- Hero layout adapted from Superlist, found on [21st.dev](https://21st.dev/community/sites?site=www.superlist.com&section=02-section). Words, pictures and fonts are our own.
+- Header, hero, app window and footer adapted from Superlist, found on [21st.dev](https://21st.dev/community/sites?site=www.superlist.com&section=02-section). Words, pictures and fonts are our own.
 - Fonts from [Google Fonts](https://github.com/google/fonts), under their open licenses.
 - LibreOffice, Poppler, fontTools, Pillow, React, Vite.
 - Built with Claude.

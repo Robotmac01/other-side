@@ -1,0 +1,85 @@
+{
+ "name": "sample-cv.docx",
+ "kind": "word",
+ "copies": [
+  {
+   "file": "safe.docx",
+   "label": "Word file with fonts inside",
+   "name": "sample-cv (safe).docx",
+   "tested": true
+  },
+  {
+   "file": "safe.pdf",
+   "label": "PDF",
+   "name": "sample-cv.pdf",
+   "tested": false
+  }
+ ],
+ "notes": [],
+ "fixed": {
+  "count": 1,
+  "pages": [
+   {
+    "w": 910,
+    "h": 1287
+   }
+  ]
+ },
+ "verdict": "different",
+ "findings": [
+  {
+   "level": "bad",
+   "title": "1 page becomes 2 pages",
+   "detail": "\"LANGUAGES\" moves from page 1 to page 2."
+  },
+  {
+   "level": "bad",
+   "title": "Font missing: Josefin Sans",
+   "detail": "Most computers do not have it. 11 of 40 lines break in a different place."
+  },
+  {
+   "level": "warn",
+   "title": "Two colours print as the same grey",
+   "detail": "\"fluent\" and \"needs work\"",
+   "view": "print",
+   "colours": [
+    "#2e8b57",
+    "#d64545"
+   ]
+  },
+  {
+   "level": "note",
+   "title": "Needs zooming on a phone",
+   "detail": "Most of the text is 8.5 pixels tall when the page fits the screen.",
+   "view": "phone"
+  }
+ ],
+ "fonts": [
+  {
+   "name": "Josefin Sans",
+   "status": "missing"
+  }
+ ],
+ "yours": {
+  "count": 1,
+  "pages": [
+   {
+    "w": 910,
+    "h": 1287
+   }
+  ]
+ },
+ "theirs": {
+  "count": 2,
+  "pages": [
+   {
+    "w": 910,
+    "h": 1287
+   },
+   {
+    "w": 910,
+    "h": 1287
+   }
+  ]
+ }
+}

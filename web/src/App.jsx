@@ -56,12 +56,12 @@ export default function App() {
 
   const choose = () => picker.current.click();
   const sample = (name) => start(() => sendSample(name));
-  const props = { choose, sample, sending, error };
+  const props = { choose, sample, sending, error, home: () => go(null) };
 
   return <>
     <input ref={picker} type="file" hidden accept=".docx,.pptx,.pdf" aria-label="Choose a file"
       onChange={(e) => { const f = e.target.files[0]; e.target.value = ""; if (f) start(() => sendFile(f)); }} />
-    {job ? <Result key={job} job={job} home={() => go(null)} {...props} /> : <Landing {...props} />}
+    {job ? <Result key={job} job={job} {...props} /> : <Landing {...props} />}
     {over && <div className="drop-cover"><p>Drop it here</p></div>}
   </>;
 }
