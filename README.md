@@ -63,7 +63,7 @@ Box: Ready  <── connector <──────┘
 |---|---|
 | Two computer check, repair, retest | Works, tested with real files |
 | Web page | Works, tested in a browser at desktop and phone sizes |
-| Box agent | Tested against a stand-in for the gateway. Not yet run with a real Box account |
+| Box agent | Works on a real Box account, on a 30 minute schedule |
 | Site on Cloudflare | Live. Passes every file to the Sprite at `ENGINE_URL` |
 | Running on a Sprite | Live on Sprites 2. Sleeps when idle, wakes on a visit |
 | Slides repair | PDF copy only. Fonts are not put inside slides |
