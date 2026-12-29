@@ -64,8 +64,8 @@ Box: Ready  <── connector <──────┘
 | Two computer check, repair, retest | Works, tested with real files |
 | Web page | Works, tested in a browser at desktop and phone sizes |
 | Box agent | Tested against a stand-in for the gateway. Not yet run with a real Box account |
-| Site on Cloudflare | Live. Shows a saved result of a real check on the sample, and passes files to the Sprite once `ENGINE_URL` is set |
-| Running on a Sprite | Setup script written. Not yet run on a Sprite |
+| Site on Cloudflare | Live. Passes every file to the Sprite at `ENGINE_URL` |
+| Running on a Sprite | Live on Sprites 2. Sleeps when idle, wakes on a visit |
 | Slides repair | PDF copy only. Fonts are not put inside slides |
 | Microsoft Word itself | Not used. Files are opened with LibreOffice, so details can differ |
 | Fonts we do not have | The page says so, and offers no safe copy |
