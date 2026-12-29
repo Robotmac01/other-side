@@ -1,0 +1,7 @@
+node_modules/
+web/dist/
+fonts/
+data/
+__pycache__/
+*.pyc
+.env
