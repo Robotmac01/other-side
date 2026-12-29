@@ -2,7 +2,7 @@
 
 A personal agent that opens your file on another computer before you send it, shows you what changed, and repairs it.
 
-- **Site:** https://other-side.mobin-api.workers.dev (landing page and sample; file checks open when the Sprite is online)
+- **Site:** https://other-side.mobin-api.workers.dev
 - **Video:** not recorded yet
 - **For:** Fly.io Hack-mas 2026, Grand Prize and Box
 
